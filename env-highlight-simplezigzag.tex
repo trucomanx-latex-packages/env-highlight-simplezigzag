@@ -195,6 +195,40 @@ The next code shows the use of \texttt{highlight-simplezigzag} enviroment.
 
 %
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the tcolorbox paramenters in the created enviroment}
+Some examples of how to use the tcolorbox paramenters will be presented in this section.
+
+The next code shows the use of \texttt{equation-simplezigzag} enviroment with different 
+\texttt{title} and \texttt{colback}.
+\begin{lstlisting}[style=mystyle]
+\begin{equation-simplezigzag}[colback=gray!10,title=My title]
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-simplezigzag}
+\end{lstlisting}
+
+\begin{equation-simplezigzag}[colback=gray!10,title=My title]
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-simplezigzag}
+
+%
+
+
+The next code shows the use of \texttt{highlight-simplezigzag} enviroment with different \texttt{after upper}.
+\begin{lstlisting}[style=mystyle]
+\begin{highlight-simplezigzag}[after upper=\hfill\textbf{Author name}]
+\lipsum[1][1-7]
+\end{highlight-simplezigzag}
+\end{lstlisting}
+
+\begin{highlight-simplezigzag}[after upper=\hfill\textbf{Author name}]
+\lipsum[1][1-7]
+\end{highlight-simplezigzag}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Using an environment inside a wrapfigure}
