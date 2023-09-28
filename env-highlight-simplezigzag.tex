@@ -1,0 +1,236 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuração do ambiente listings
+\lstdefinestyle{mystyle}{
+  basicstyle=\ttfamily,
+  language=[LaTeX]TeX,
+  breaklines=true,
+  columns=fullflexible,
+  frame=none,%L,%none,%single
+  numbers=none, 
+  backgroundcolor=\color{gray!10},
+  %numbers=left,
+  %numberstyle=\tiny,
+  keywordstyle=\color{green!50!black},
+  commentstyle=\color{magenta}, 
+  %stringstyle=\color{orange},
+  %identifierstyle=\color{blue},
+  %xleftmargin=2ex,
+  %xrightmargin=2ex,
+  classoffset=1,
+  morekeywords={NewEnvBoxSimpleZigzagGlobal,DefCtxVar,SetLenCtxVar},
+  keywordstyle=\color{red!50!black},
+  classoffset=2,
+  morekeywords={lipsum,tcblistof,ding},
+  keywordstyle=\color{blue!50!black},
+  classoffset=0,
+}
+
+
+\usepackage{env-highlight-simplezigzag}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+\usepackage{wrapfig}
+
+%opening
+\title{env-highlight-simplezigzag package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxSimpleZigzagGlobal{equation-simplezigzag}
+
+
+\NewEnvBoxSimpleZigzagGlobal[
+BackColor=gray!10,
+FrameColor=red!50!black,
+ThicknessLength=1pt,
+AmplitudeLength=2pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=4pt,
+QedSymbol={\hfill{QED}},
+ShadowColor=gray,
+LeftPaddingLength=1ex,
+RightPaddingLength=1ex,
+TopPaddingLength=1.5ex,
+BottomPaddingLength=1.5ex,
+Breakable=true
+]{highlight-simplezigzag}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a equation-simplezigzag environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-highlight-simplezigzag.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-highlight-simplezigzag.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{lstlisting}[style=mystyle]
+kpsewhich -var-value=TEXMFHOME
+\end{lstlisting}
+and this returns the path of local tex files. By example, if returns 
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf
+\end{lstlisting}
+then, put the \texttt{env-highlight-simplezigzag.sty} file in the directory.
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf/tex/latex/env-highlight-simplezigzag/env-highlight-simplezigzag.sty
+\end{lstlisting}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-highlight-simplezigzag.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the 
+\verb|\usepackage{env-highlight| \verb|-simplezigzag}| code.
+\begin{lstlisting}[style=mystyle]
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{lstlisting}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{lstlisting}[style=mystyle]
+\usepackage{env-highlight-simplezigzag}
+\end{lstlisting}
+
+The command \texttt{usepackage} find the \texttt{env-highlight-simplezigzag.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-highlight-simplezigzag.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{lstlisting}[style=mystyle]
+\usepackage{/some/path/env-highlight-simplezigzag}
+\end{lstlisting}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{equation-simplezigzag}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxSimpleZigzagGlobal{equation-simplezigzag}
+\end{lstlisting}
+
+%%
+
+The next code generates an enviroment called \texttt{highlight-simplezigzag}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxSimpleZigzagGlobal[
+    BackColor=gray!10,
+    FrameColor=red!50!black,
+    ThicknessLength=1pt,
+    AmplitudeLength=2pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=4pt,
+    QedSymbol={\hfill{QED}},
+    ShadowColor=gray,
+    LeftPaddingLength=1ex,
+    RightPaddingLength=1ex,
+    TopPaddingLength=1.5ex,
+    BottomPaddingLength=1.5ex,
+    Breakable=true
+]{highlight-simplezigzag}
+\end{lstlisting}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{equation-simplezigzag} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{equation-simplezigzag}
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-simplezigzag}
+\end{lstlisting}
+
+\begin{equation-simplezigzag}
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-simplezigzag}
+
+%
+
+
+The next code shows the use of \texttt{highlight-simplezigzag} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{highlight-simplezigzag}
+\lipsum[1][1-7]
+\end{highlight-simplezigzag}
+\end{lstlisting}
+
+\begin{highlight-simplezigzag}
+\lipsum[1][1-7]
+\end{highlight-simplezigzag}
+
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using an environment inside a wrapfigure}
+Some examples of \texttt{env-highlight-simplezigzag} inside a wrapfigure will be presented in this section.
+The code presented in this section need use the next package:
+\begin{lstlisting}[style=mystyle]
+\usepackage{wrapfig}
+\end{lstlisting}
+
+The next code shows the use of \texttt{highlight-simplezigzag} 
+environment inside a \texttt{wrapfigure}.
+Additionally, the \texttt{highlight-simplezigzag} 
+environment was configured as not breakable.
+
+\begin{lstlisting}[style=mystyle]
+\DefCtxVar{highlight-simplezigzag}{Breakable}{false}
+\SetLenCtxVar{highlight-simplezigzag}{BeforeSpaceLength}{-1ex}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{highlight-simplezigzag}
+\lipsum[1][1-3]
+\end{highlight-simplezigzag}
+\end{wrapfigure}
+The text, that ...
+\end{lstlisting}
+
+\DefCtxVar{highlight-simplezigzag}{Breakable}{false}
+\SetLenCtxVar{highlight-simplezigzag}{BeforeSpaceLength}{-1ex}
+
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{highlight-simplezigzag}
+\lipsum[1][1-3]
+\end{highlight-simplezigzag}
+\end{wrapfigure}
+The text, that wrap the highlight, was created with \verb|\lipsum[1]|: \lipsum[1]
+
+
+\end{document}
